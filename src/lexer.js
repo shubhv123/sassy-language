@@ -18,25 +18,25 @@ export const TokenType = {
   NUMBER: 'NUMBER',
   STRING: 'STRING',
   
-  // Keywords
-  LET: 'LET',
-  IF: 'IF',
-  ELSE: 'ELSE',
-  WHILE: 'WHILE',
-  TRUE: 'TRUE',
-  FALSE: 'FALSE',
+  // Gen Z Keywords
+  LOWKEY: 'LOWKEY',         // let
+  NOCAP: 'NOCAP',           // if
+  CAP: 'CAP',               // else
+  LETHIMCOOK: 'LETHIMCOOK', // while
+  SLAY: 'SLAY',             // true
+  TRASH: 'TRASH',           // false
   
   // End of file
   EOF: 'EOF'
 };
 
 const KEYWORDS = {
-  'let': TokenType.LET,
-  'if': TokenType.IF,
-  'else': TokenType.ELSE,
-  'while': TokenType.WHILE,
-  'true': TokenType.TRUE,
-  'false': TokenType.FALSE
+  'lowkey': TokenType.LOWKEY,
+  'noCap': TokenType.NOCAP,
+  'cap': TokenType.CAP,
+  'letHimCook': TokenType.LETHIMCOOK,
+  'slay': TokenType.SLAY,
+  'trash': TokenType.TRASH
 };
 
 export class Lexer {
@@ -184,9 +184,9 @@ export class Lexer {
     const text = this.source.substring(this.start, this.current);
     const type = KEYWORDS[text] || TokenType.IDENTIFIER;
     
-    if (type === TokenType.TRUE) {
+    if (type === TokenType.SLAY) {
       this.addToken(type, true);
-    } else if (type === TokenType.FALSE) {
+    } else if (type === TokenType.TRASH) {
       this.addToken(type, false);
     } else {
       this.addToken(type, text);

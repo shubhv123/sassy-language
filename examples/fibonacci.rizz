@@ -1,0 +1,17 @@
+// Fibonacci Sequence in SassyLang (.rizz)
+// Generates and prints the first 10 Fibonacci numbers
+
+lowkey limit = 10;
+lowkey a = 0;
+lowkey b = 1;
+lowkey count = 0;
+
+spit("Generating the first", limit, "Fibonacci numbers:");
+
+letHimCook (count < limit) {
+  spit("Fibonacci number", count, "is", a);
+  lowkey nextVal = a + b;
+  a = b;
+  b = nextVal;
+  count = count + 1;
+}

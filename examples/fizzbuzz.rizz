@@ -1,0 +1,16 @@
+// FizzBuzz Program in SassyLang (.rizz)
+// Prints numbers from 1 to 100 with sassy replacements
+
+lowkey i = 1;
+letHimCook (i <= 100) {
+  noCap (i % 15 == 0) {
+    spit("FizzBuzz");
+  } cap noCap (i % 3 == 0) {
+    spit("Fizz");
+  } cap noCap (i % 5 == 0) {
+    spit("Buzz");
+  } cap {
+    spit(i);
+  }
+  i = i + 1;
+}

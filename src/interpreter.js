@@ -48,19 +48,23 @@ export class Interpreter {
   }
 
   setupGlobals() {
-    this.globals.define('print', (...args) => {
-      // Convert all args to string representation and join with spaces
+    const printFn = (...args) => {
       const formatted = args.map(arg => {
         if (arg === null) return 'null';
-        if (typeof arg === 'boolean') return arg ? 'true' : 'false';
+        if (typeof arg === 'boolean') return arg ? 'slay' : 'trash';
         return arg.toString();
       }).join(' ');
       
       this.output(formatted);
       return null;
-    });
+    };
 
-    this.globals.define('clock', () => {
+    // Spit and Yap represent print
+    this.globals.define('spit', printFn);
+    this.globals.define('yap', printFn);
+
+    // VibeCheck represents clock
+    this.globals.define('vibeCheck', () => {
       return Date.now() / 1000.0;
     });
   }
@@ -177,7 +181,6 @@ export class Interpreter {
     switch (node.operator) {
       // Arithmetic
       case '+':
-        // Allow string concatenation or addition
         if (typeof left === 'number' && typeof right === 'number') {
           return left + right;
         }
@@ -240,7 +243,7 @@ export class Interpreter {
   isTruthy(value) {
     if (value === null) return false;
     if (typeof value === 'boolean') return value;
-    return true; // Any non-null, non-false value is truthy in Lumina
+    return true; // Any non-null, non-false value is truthy in SassyLang
   }
 
   checkNumberOperand(operator, operand) {

@@ -19,7 +19,7 @@ export class Parser {
 
   declaration() {
     try {
-      if (this.match(TokenType.LET)) return this.varDeclaration();
+      if (this.match(TokenType.LOWKEY)) return this.varDeclaration();
       return this.statement();
     } catch (error) {
       this.synchronize();
@@ -41,21 +41,21 @@ export class Parser {
   }
 
   statement() {
-    if (this.match(TokenType.IF)) return this.ifStatement();
-    if (this.match(TokenType.WHILE)) return this.whileStatement();
+    if (this.match(TokenType.NOCAP)) return this.ifStatement();
+    if (this.match(TokenType.LETHIMCOOK)) return this.whileStatement();
     if (this.match(TokenType.LBRACE)) return { type: 'BlockStatement', body: this.block() };
     
     return this.assignmentOrExpressionStatement();
   }
 
   ifStatement() {
-    this.consume(TokenType.LPAREN, "Expect '(' after 'if'");
+    this.consume(TokenType.LPAREN, "Expect '(' after 'noCap'");
     const condition = this.expression();
-    this.consume(TokenType.RPAREN, "Expect ')' after 'if' condition");
+    this.consume(TokenType.RPAREN, "Expect ')' after 'noCap' condition");
     
     const thenBranch = this.statement();
     let elseBranch = null;
-    if (this.match(TokenType.ELSE)) {
+    if (this.match(TokenType.CAP)) {
       elseBranch = this.statement();
     }
     
@@ -68,9 +68,9 @@ export class Parser {
   }
 
   whileStatement() {
-    this.consume(TokenType.LPAREN, "Expect '(' after 'while'");
+    this.consume(TokenType.LPAREN, "Expect '(' after 'letHimCook'");
     const condition = this.expression();
-    this.consume(TokenType.RPAREN, "Expect ')' after 'while' condition");
+    this.consume(TokenType.RPAREN, "Expect ')' after 'letHimCook' condition");
     
     const body = this.statement();
     return {
@@ -178,8 +178,8 @@ export class Parser {
   }
 
   primary() {
-    if (this.match(TokenType.FALSE)) return { type: 'LiteralExpr', value: false };
-    if (this.match(TokenType.TRUE)) return { type: 'LiteralExpr', value: true };
+    if (this.match(TokenType.TRASH)) return { type: 'LiteralExpr', value: false };
+    if (this.match(TokenType.SLAY)) return { type: 'LiteralExpr', value: true };
     
     if (this.match(TokenType.NUMBER, TokenType.STRING)) {
       return { type: 'LiteralExpr', value: this.previous().value };
@@ -271,9 +271,9 @@ export class Parser {
       if (this.previous().type === TokenType.SEMICOLON) return;
       
       switch (this.peek().type) {
-        case TokenType.LET:
-        case TokenType.IF:
-        case TokenType.WHILE:
+        case TokenType.LOWKEY:
+        case TokenType.NOCAP:
+        case TokenType.LETHIMCOOK:
           return;
       }
       this.advance();

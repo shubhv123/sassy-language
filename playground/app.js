@@ -3,52 +3,52 @@ import { Parser } from '../src/parser.js';
 import { Interpreter } from '../src/interpreter.js';
 
 const TEMPLATES = {
-  fizzbuzz: `// FizzBuzz Program in Lumina
-// Prints numbers from 1 to 100 with Fizz/Buzz substitutions
+  fizzbuzz: `// FizzBuzz Program in SassyLang (.rizz)
+// Prints numbers from 1 to 100 with sassy replacements
 
-let i = 1;
-while (i <= 100) {
-  if (i % 15 == 0) {
-    print("FizzBuzz");
-  } else if (i % 3 == 0) {
-    print("Fizz");
-  } else if (i % 5 == 0) {
-    print("Buzz");
-  } else {
-    print(i);
+lowkey i = 1;
+letHimCook (i <= 100) {
+  noCap (i % 15 == 0) {
+    spit("FizzBuzz");
+  } cap noCap (i % 3 == 0) {
+    spit("Fizz");
+  } cap noCap (i % 5 == 0) {
+    spit("Buzz");
+  } cap {
+    spit(i);
   }
   i = i + 1;
 }`,
-  fibonacci: `// Fibonacci Sequence in Lumina
+  fibonacci: `// Fibonacci Sequence in SassyLang (.rizz)
 // Generates and prints the first 10 Fibonacci numbers
 
-let limit = 10;
-let a = 0;
-let b = 1;
-let count = 0;
+lowkey limit = 10;
+lowkey a = 0;
+lowkey b = 1;
+lowkey count = 0;
 
-print("Generating the first", limit, "Fibonacci numbers:");
+spit("Generating the first", limit, "Fibonacci numbers:");
 
-while (count < limit) {
-  print("Fibonacci number", count, "is", a);
-  let nextVal = a + b;
+letHimCook (count < limit) {
+  spit("Fibonacci number", count, "is", a);
+  lowkey nextVal = a + b;
   a = b;
   b = nextVal;
   count = count + 1;
 }`,
-  factorial: `// Factorial in Lumina
+  factorial: `// Factorial in SassyLang (.rizz)
 // Calculates the factorial of a given number (e.g., 5! = 120)
 
-let number = 5;
-let result = 1;
-let current = number;
+lowkey number = 5;
+lowkey result = 1;
+lowkey current = number;
 
-while (current > 0) {
+letHimCook (current > 0) {
   result = result * current;
   current = current - 1;
 }
 
-print("The factorial of", number, "is", result);`
+spit("The factorial of", number, "is", result);`
 };
 
 // DOM references
@@ -113,11 +113,11 @@ templateBtns.forEach(btn => {
       
       // Clear console when loading a new template
       terminal.innerHTML = `
-        <div class="output-line system-msg">Loaded '${btn.querySelector('.template-name').textContent}' program template.</div>
-        <div class="output-line system-msg">Click "Run Program" to execute.</div>
+        <div class="output-line system-msg">Loaded '${btn.querySelector('.template-name').textContent}' template.</div>
+        <div class="output-line system-msg">Click "Spill Code" to execute.</div>
       `;
       execTimeBadge.textContent = '0ms';
-      statusBadge.textContent = 'Ready';
+      statusBadge.textContent = 'Slaying';
       statusBadge.className = 'status-badge';
     }
   });
@@ -137,14 +137,14 @@ function runProgram() {
   const source = editor.value.trim();
   
   if (!source) {
-    terminal.innerHTML = `<div class="output-line error-msg">Cannot run empty code program.</div>`;
+    terminal.innerHTML = `<div class="output-line error-msg">Bestie, you can't run empty code...</div>`;
     return;
   }
   
   // Clear terminal for fresh execution
-  terminal.innerHTML = `<div class="output-line system-msg">Running program...</div>`;
+  terminal.innerHTML = `<div class="output-line system-msg">Spilling the tea... 💅</div>`;
   
-  statusBadge.textContent = 'Running';
+  statusBadge.textContent = 'Spilling';
   statusBadge.className = 'status-badge';
   
   const startTime = performance.now();
@@ -167,12 +167,12 @@ function runProgram() {
     const duration = (endTime - startTime).toFixed(1);
     
     execTimeBadge.textContent = `${duration}ms`;
-    statusBadge.textContent = 'Success';
+    statusBadge.textContent = 'Slay';
     statusBadge.className = 'status-badge';
     
     const finishLine = document.createElement('div');
     finishLine.className = 'output-line success-msg';
-    finishLine.textContent = `[Process finished in ${duration}ms]`;
+    finishLine.textContent = `[Tea spilled in ${duration}ms. No cap!]`;
     terminal.appendChild(finishLine);
     terminal.scrollTop = terminal.scrollHeight;
     
@@ -181,12 +181,12 @@ function runProgram() {
     const duration = (endTime - startTime).toFixed(1);
     
     execTimeBadge.textContent = `${duration}ms`;
-    statusBadge.textContent = 'Error';
+    statusBadge.textContent = 'Trash';
     statusBadge.className = 'status-badge error';
     
     const errLine = document.createElement('div');
     errLine.className = 'output-line error-msg';
-    errLine.textContent = `${error.message}`;
+    errLine.textContent = `❌ Cap detected: ${error.message}`;
     terminal.appendChild(errLine);
     terminal.scrollTop = terminal.scrollHeight;
   }
@@ -197,10 +197,11 @@ runBtn.addEventListener('click', runProgram);
 
 // Attach Clear event
 clearBtn.addEventListener('click', () => {
-  terminal.innerHTML = `<div class="output-line system-msg">Console cleared.</div>`;
+  terminal.innerHTML = `<div class="output-line system-msg">Terminal wiped clean, no cap.</div>`;
   execTimeBadge.textContent = '0ms';
 });
 
 // Load default template on start
 editor.value = TEMPLATES.fizzbuzz;
 updateLineNumbers();
+statusBadge.textContent = 'Slaying';

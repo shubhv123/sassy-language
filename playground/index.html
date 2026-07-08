@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lumina Language Playground</title>
+  <title>SassyLang Playground - Gen Z Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -16,14 +16,14 @@
   <div class="app-container">
     <header class="app-header">
       <div class="logo-area">
-        <span class="logo-icon">✦</span>
-        <h1>Lumina</h1>
-        <span class="version-tag">v1.0.0</span>
+        <span class="logo-icon">✨</span>
+        <h1>SassyLang</h1>
+        <span class="version-tag">genz-1.0.0</span>
       </div>
-      <p class="tagline">An elegant, interpreted programming language running in real-time.</p>
+      <p class="tagline">A very sassy programming language using Gen Z slang.</p>
       <div class="actions-area">
         <button id="run-btn" class="btn btn-primary" title="Run code (Ctrl+Enter)">
-          <span class="btn-icon">▶</span> Run Program
+          <span class="btn-icon">💅</span> Spill Code
         </button>
       </div>
     </header>
@@ -32,50 +32,55 @@
       <!-- Left Sidebar: Code Templates & Docs -->
       <section class="sidebar-panel glass">
         <div class="panel-section">
-          <h2>Templates</h2>
+          <h2>Rizz Templates</h2>
           <div class="template-list">
             <button class="template-btn active" data-template="fizzbuzz">
-              <span class="template-icon">⚡</span>
-              <span class="template-name">FizzBuzz</span>
+              <span class="template-icon">🔥</span>
+              <span class="template-name">fizzbuzz.rizz</span>
             </button>
             <button class="template-btn" data-template="fibonacci">
               <span class="template-icon">🌀</span>
-              <span class="template-name">Fibonacci</span>
+              <span class="template-name">fibonacci.rizz</span>
             </button>
             <button class="template-btn" data-template="factorial">
               <span class="template-icon">🔢</span>
-              <span class="template-name">Factorial</span>
+              <span class="template-name">factorial.rizz</span>
             </button>
           </div>
         </div>
 
         <div class="panel-section doc-section">
-          <h2>Language Guide</h2>
+          <h2>Slang Dictionary</h2>
           <div class="doc-scroll">
             <div class="doc-card">
-              <h3>Variables</h3>
-              <pre><code>let x = 10;
+              <h3>Variables (`lowkey`)</h3>
+              <pre><code>lowkey x = 10;
 x = x + 5;</code></pre>
             </div>
             <div class="doc-card">
-              <h3>Conditions</h3>
-              <pre><code>if (x > 10) {
-  print("high");
-} else {
-  print("low");
+              <h3>Conditions (`noCap` / `cap`)</h3>
+              <pre><code>noCap (x > 10) {
+  spit("slay");
+} cap {
+  spit("trash");
 }</code></pre>
             </div>
             <div class="doc-card">
-              <h3>Loops</h3>
-              <pre><code>while (x > 0) {
-  print(x);
+              <h3>Loops (`letHimCook`)</h3>
+              <pre><code>letHimCook (x > 0) {
+  spit(x);
   x = x - 1;
 }</code></pre>
             </div>
             <div class="doc-card">
+              <h3>Booleans</h3>
+              <pre><code>lowkey ok = slay; // true
+lowkey bad = trash; // false</code></pre>
+            </div>
+            <div class="doc-card">
               <h3>Built-ins</h3>
-              <pre><code>print("Val:", x);
-let t = clock();</code></pre>
+              <pre><code>spit("Teas spilled:", x);
+lowkey t = vibeCheck();</code></pre>
             </div>
           </div>
         </div>
@@ -86,7 +91,7 @@ let t = clock();</code></pre>
         <div class="panel-header">
           <div class="tab-indicator">
             <span class="dot"></span>
-            <span class="file-name">main.lum</span>
+            <span class="file-name">main.rizz</span>
           </div>
           <span class="status-badge" id="editor-status">Ready</span>
         </div>
@@ -94,7 +99,7 @@ let t = clock();</code></pre>
           <div class="line-numbers" id="line-numbers">
             <span>1</span>
           </div>
-          <textarea id="code-editor" spellcheck="false" autocomplete="off" placeholder="// Write your Lumina code here..."></textarea>
+          <textarea id="code-editor" spellcheck="false" autocomplete="off" placeholder="// Write your sassy code here, bestie..."></textarea>
         </div>
       </section>
 
@@ -102,23 +107,23 @@ let t = clock();</code></pre>
       <section class="console-panel glass">
         <div class="panel-header">
           <div class="terminal-title">
-            <span class="terminal-icon">$_</span>
-            <span>Console Output</span>
+            <span class="terminal-icon">💅</span>
+            <span>Spilled Tea Output</span>
           </div>
           <div class="console-actions">
             <span class="metric-badge" id="exec-time">0ms</span>
-            <button id="clear-btn" class="btn btn-secondary btn-sm">Clear</button>
+            <button id="clear-btn" class="btn btn-secondary btn-sm">Wipe Clean</button>
           </div>
         </div>
         <div class="terminal-output" id="terminal">
-          <div class="output-line system-msg">Lumina Interactive Console initialized.</div>
-          <div class="output-line system-msg">Select a template and click "Run Program" to execute.</div>
+          <div class="output-line system-msg">SassyLang Interactive Terminal initialized.</div>
+          <div class="output-line system-msg">Select a .rizz template and click "Spill Code" to run.</div>
         </div>
       </section>
     </main>
 
     <footer class="app-footer">
-      <p>Lumina Programming Language &bull; Pair-programmed with Antigravity</p>
+      <p>SassyLang Gen Z Edition &bull; Pair-programmed with Antigravity 💅</p>
     </footer>
   </div>
 

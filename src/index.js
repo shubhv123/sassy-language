@@ -11,11 +11,11 @@ export {
 };
 
 /**
- * Executes a Lumina program.
- * @param {string} source The Lumina source code.
+ * Executes a SassyLang program.
+ * @param {string} source The SassyLang source code.
  * @param {function} outputHandler Callback to handle printed output.
  */
-export function runLumina(source, outputHandler = console.log) {
+export function runSassy(source, outputHandler = console.log) {
   const lexer = new Lexer(source);
   const tokens = lexer.scanTokens();
   
@@ -25,3 +25,5 @@ export function runLumina(source, outputHandler = console.log) {
   const interpreter = new Interpreter(outputHandler);
   interpreter.interpret(ast);
 }
+
+export const runLumina = runSassy;

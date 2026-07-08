@@ -1,75 +1,81 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { runLumina } from '../src/index.js';
+import { runSassy } from '../src/index.js';
 
-test('Lumina Basic Arithmetic', () => {
+test('SassyLang Basic Arithmetic', () => {
   const outputs = [];
-  runLumina('print(2 + 3 * 4 - 6 / 2);', (msg) => outputs.push(msg));
+  runSassy('spit(2 + 3 * 4 - 6 / 2);', (msg) => outputs.push(msg));
   assert.deepStrictEqual(outputs, ['11']);
 });
 
-test('Lumina String Concatenation', () => {
+test('SassyLang String Concatenation', () => {
   const outputs = [];
-  runLumina('print("Hello " + "World!");', (msg) => outputs.push(msg));
+  runSassy('spit("Hello " + "World!");', (msg) => outputs.push(msg));
   assert.deepStrictEqual(outputs, ['Hello World!']);
 });
 
-test('Lumina Variables and Block Scoping Shadowing', () => {
+test('SassyLang Variables and Block Scoping Shadowing', () => {
   const outputs = [];
   const code = `
-    let x = 10;
-    print(x);
+    lowkey x = 10;
+    spit(x);
     {
-      let x = 20;
-      print(x);
+      lowkey x = 20;
+      spit(x);
       x = 30;
-      print(x);
+      spit(x);
     }
-    print(x);
+    spit(x);
   `;
-  runLumina(code, (msg) => outputs.push(msg));
+  runSassy(code, (msg) => outputs.push(msg));
   assert.deepStrictEqual(outputs, ['10', '20', '30', '10']);
 });
 
-test('Lumina Conditional Execution (If-Else)', () => {
+test('SassyLang Conditional Execution (noCap-cap)', () => {
   const outputs = [];
   const code = `
-    let val = 10;
-    if (val > 15) {
-      print("greater");
-    } else if (val == 10) {
-      print("equal");
-    } else {
-      print("smaller");
+    lowkey val = 10;
+    noCap (val > 15) {
+      spit("greater");
+    } cap noCap (val == 10) {
+      spit("equal");
+    } cap {
+      spit("smaller");
     }
   `;
-  runLumina(code, (msg) => outputs.push(msg));
+  runSassy(code, (msg) => outputs.push(msg));
   assert.deepStrictEqual(outputs, ['equal']);
 });
 
-test('Lumina Modulo Arithmetic', () => {
+test('SassyLang Modulo Arithmetic', () => {
   const outputs = [];
-  runLumina('print(10 % 3);', (msg) => outputs.push(msg));
+  runSassy('spit(10 % 3);', (msg) => outputs.push(msg));
   assert.deepStrictEqual(outputs, ['1']);
 });
 
-test('Lumina Loops (While)', () => {
+test('SassyLang Loops (letHimCook)', () => {
   const outputs = [];
   const code = `
-    let i = 0;
-    let sum = 0;
-    while (i < 5) {
+    lowkey i = 0;
+    lowkey sum = 0;
+    letHimCook (i < 5) {
       sum = sum + i;
       i = i + 1;
     }
-    print("sum =", sum);
+    spit("sum =", sum);
   `;
-  runLumina(code, (msg) => outputs.push(msg));
+  runSassy(code, (msg) => outputs.push(msg));
   assert.deepStrictEqual(outputs, ['sum = 10']);
 });
 
-test('Lumina Runtime Error handling (re-assigning undeclared variable)', () => {
+test('SassyLang Boolean representation (slay/trash)', () => {
+  const outputs = [];
+  runSassy('spit(slay, trash);', (msg) => outputs.push(msg));
+  assert.deepStrictEqual(outputs, ['slay trash']);
+});
+
+test('SassyLang Runtime Error handling (re-assigning undeclared variable)', () => {
   assert.throws(() => {
-    runLumina('y = 10;', () => {});
+    runSassy('y = 10;', () => {});
   }, /Undefined variable 'y'/);
 });

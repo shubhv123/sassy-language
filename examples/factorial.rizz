@@ -1,0 +1,13 @@
+// Factorial in SassyLang (.rizz)
+// Calculates the factorial of a given number (e.g., 5! = 120)
+
+lowkey number = 5;
+lowkey result = 1;
+lowkey current = number;
+
+letHimCook (current > 0) {
+  result = result * current;
+  current = current - 1;
+}
+
+spit("The factorial of", number, "is", result);

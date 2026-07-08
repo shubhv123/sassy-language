@@ -3,12 +3,12 @@
 import fs from 'fs';
 import path from 'path';
 import readline from 'readline';
-import { runLumina, Lexer, Parser, Interpreter } from '../src/index.js';
+import { runSassy, Lexer, Parser, Interpreter } from '../src/index.js';
 
 const args = process.argv.slice(2);
 
 if (args.length > 1) {
-  console.log("Usage: node bin/lumina.js [script.lum]");
+  console.log("Usage: node bin/sassy.js [script.rizz]");
   process.exit(64);
 } else if (args.length === 1) {
   runFile(args[0]);
@@ -24,7 +24,7 @@ function runFile(filePath) {
       process.exit(66);
     }
     const content = fs.readFileSync(resolvedPath, 'utf-8');
-    runLumina(content);
+    runSassy(content);
   } catch (error) {
     console.error(error.message);
     process.exit(70);
@@ -35,11 +35,11 @@ function runPrompt() {
   const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout,
-    prompt: 'lumina > '
+    prompt: 'sassy > '
   });
 
   const interpreter = new Interpreter(console.log);
-  console.log("Lumina Language REPL (v1.0.0)");
+  console.log("SassyLang Interactive REPL (v1.0.0)");
   console.log("Type 'exit' to quit.\n");
   rl.prompt();
 
@@ -52,9 +52,9 @@ function runPrompt() {
 
     if (trimmed) {
       try {
-        // If it doesn't end with a semicolon and is not a block, append one for convenience in the REPL
         let code = trimmed;
-        if (!code.endsWith(';') && !code.endsWith('}') && !code.includes('if') && !code.includes('while')) {
+        // Automatically append semicolon for convenience in REPL statements
+        if (!code.endsWith(';') && !code.endsWith('}') && !code.includes('noCap') && !code.includes('letHimCook')) {
           code += ';';
         }
 
@@ -64,7 +64,6 @@ function runPrompt() {
         const parser = new Parser(tokens);
         const ast = parser.parse();
         
-        // Evaluate the statements in the same ongoing interpreter instance
         interpreter.interpret(ast);
       } catch (error) {
         console.error("Error:", error.message);
@@ -74,7 +73,7 @@ function runPrompt() {
   });
 
   rl.on('close', () => {
-    console.log('\nGoodbye!');
+    console.log('\nGoodbye, bestie!');
     process.exit(0);
   });
 }
