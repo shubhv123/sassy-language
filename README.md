@@ -164,32 +164,3 @@ letHimCook (current > 0) {
 
 spit("The factorial of", number, "is", result);
 ```
-
----
-
-## 🔗 Submitting / Syncing to GitHub
-
-If you want to sync this repository to a new or existing repository on your GitHub account, run these commands in your shell terminal:
-
-1. **Initialize Git (if not already done)**:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: SassyLang compiler, CLI, tests, and playground"
-   ```
-
-2. **Rename default branch**:
-   ```bash
-   git branch -M main
-   ```
-
-3. **Link to GitHub remote**:
-   *(Replace `<username>` and `<repo-name>` with your actual repository details)*
-   ```bash
-   git remote add origin https://github.com/<username>/<repo-name>.git
-   ```
-
-4. **Push to main branch**:
-   ```bash
-   git push -u origin main
-   ```
