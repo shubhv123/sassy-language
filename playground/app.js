@@ -204,4 +204,3 @@ clearBtn.addEventListener('click', () => {
 // Load default template on start
 editor.value = TEMPLATES.fizzbuzz;
 updateLineNumbers();
-</script>
