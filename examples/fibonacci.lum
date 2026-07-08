@@ -1,0 +1,17 @@
+// Fibonacci Sequence in Lumina
+// Generates and prints the first 10 Fibonacci numbers
+
+let limit = 10;
+let a = 0;
+let b = 1;
+let count = 0;
+
+print("Generating the first", limit, "Fibonacci numbers:");
+
+while (count < limit) {
+  print("Fibonacci number", count, "is", a);
+  let nextVal = a + b;
+  a = b;
+  b = nextVal;
+  count = count + 1;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "lumina-lang",
+  "version": "1.0.0",
+  "description": "Lumina is a simple, lightweight interpreted programming language implemented in JavaScript.",
+  "main": "src/index.js",
+  "bin": {
+    "lumina": "bin/lumina.js"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "node bin/lumina.js",
+    "playground": "node server.js"
+  },
+  "keywords": ["interpreter", "compiler", "programming-language", "fizzbuzz"],
+  "author": "Antigravity",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

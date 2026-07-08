@@ -1,0 +1,13 @@
+// Factorial in Lumina
+// Calculates the factorial of a given number (e.g., 5! = 120)
+
+let number = 5;
+let result = 1;
+let current = number;
+
+while (current > 0) {
+  result = result * current;
+  current = current - 1;
+}
+
+print("The factorial of", number, "is", result);
